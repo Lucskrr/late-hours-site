@@ -8,105 +8,367 @@
 <meta property="og:title" content="late hours. — deep house to lock in">
 <meta property="og:description" content="Original deep house mixes for studying, coding and deep work.">
 <meta property="og:image" content="og.jpg">
+<meta name="theme-color" content="#07080c">
 <link rel="icon" href="avatar.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-  :root { --bg:#0a0a0c; --fg:#ececec; --mute:#8c8c96; --line:#1f1f24; }
-  * { box-sizing:border-box; margin:0; padding:0; }
-  body { background:var(--bg); color:var(--fg); font:16px/1.6 -apple-system, "Inter", "Helvetica Neue", Arial, sans-serif; -webkit-font-smoothing:antialiased; }
-  a { color:inherit; }
-  .wrap { max-width:980px; margin:0 auto; padding:0 24px; }
-  header { display:flex; justify-content:space-between; align-items:center; padding:28px 0; }
-  .logo { display:flex; align-items:center; gap:10px; font-weight:700; letter-spacing:-.02em; text-decoration:none; }
-  .moon { width:22px; height:22px; border-radius:50%; box-shadow:inset 6px -3px 0 0 var(--fg); transform:rotate(-20deg); }
-  nav a { color:var(--mute); text-decoration:none; margin-left:22px; font-size:14px; }
-  nav a:hover { color:var(--fg); }
-  .hero { padding:90px 0 60px; text-align:center; }
-  .hero h1 { font-size:clamp(48px, 9vw, 104px); letter-spacing:-.05em; line-height:1; }
-  .hero p { color:var(--mute); font-size:clamp(17px, 2.2vw, 21px); margin:22px auto 36px; max-width:560px; }
-  .btns { display:flex; gap:12px; justify-content:center; flex-wrap:wrap; }
-  .btn { padding:13px 22px; border-radius:999px; font-weight:600; font-size:15px; text-decoration:none; border:1px solid var(--line); transition:.15s; }
-  .btn.primary { background:var(--fg); color:var(--bg); border-color:var(--fg); }
-  .btn:hover { transform:translateY(-1px); border-color:var(--mute); }
-  .player { aspect-ratio:16/9; width:100%; border-radius:16px; overflow:hidden; border:1px solid var(--line); background:#000; }
-  .player iframe { width:100%; height:100%; border:0; }
-  section { padding:70px 0; border-top:1px solid var(--line); }
-  h2 { font-size:28px; letter-spacing:-.03em; margin-bottom:8px; }
-  .sub { color:var(--mute); margin-bottom:30px; }
-  .timer { text-align:center; }
-  .time { font-size:clamp(64px, 14vw, 140px); font-weight:700; letter-spacing:-.05em; font-variant-numeric:tabular-nums; }
-  .modes { display:flex; gap:8px; justify-content:center; margin:10px 0 24px; }
-  .modes button, .ctl button { background:none; color:var(--mute); border:1px solid var(--line); padding:8px 16px; border-radius:999px; cursor:pointer; font:inherit; font-size:14px; }
-  .modes button.on { color:var(--fg); border-color:var(--fg); }
-  .ctl { display:flex; gap:10px; justify-content:center; }
-  .ctl button.go { background:var(--fg); color:var(--bg); border-color:var(--fg); font-weight:600; padding:10px 28px; }
-  .grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); gap:16px; }
-  .card { border:1px solid var(--line); border-radius:14px; padding:24px; }
-  .card h3 { font-size:17px; margin-bottom:6px; }
-  .card p { color:var(--mute); font-size:15px; }
-  footer { padding:40px 0 60px; color:var(--mute); font-size:13px; text-align:center; border-top:1px solid var(--line); }
+  :root{
+    --bg:#07080c; --bg2:#0d0f16; --fg:#eeeae2; --mute:#8a8a94; --line:rgba(238,234,226,.09);
+    --amber:#ffb45e; --amber2:#ff7a45; --glow:rgba(255,166,77,.18);
+    --serif:"Instrument Serif", Georgia, serif; --mono:"JetBrains Mono", ui-monospace, monospace;
+    --sans:"Inter", -apple-system, "Helvetica Neue", Arial, sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--fg);font:16px/1.6 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  a{color:inherit}
+  ::selection{background:var(--amber);color:var(--bg)}
+
+  /* atmosphere: lamp glow + grain */
+  .lamp{position:fixed;inset:-20vh -20vw auto auto;width:80vw;height:80vw;max-width:1100px;max-height:1100px;
+    background:radial-gradient(circle at 60% 40%, var(--glow), transparent 60%);pointer-events:none;z-index:0;transition:opacity 1.2s, transform 1.2s}
+  body.running .lamp{opacity:1.6;transform:scale(1.15)}
+  .grain{position:fixed;inset:0;pointer-events:none;z-index:50;opacity:.07;mix-blend-mode:overlay;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+  .wrap{position:relative;z-index:1;max-width:1120px;margin:0 auto;padding:0 28px}
+  header{display:flex;justify-content:space-between;align-items:center;padding:26px 0}
+  .logo{display:flex;align-items:center;gap:10px;font-family:var(--serif);font-size:24px;text-decoration:none;letter-spacing:-.01em}
+  .moon{width:18px;height:18px;border-radius:50%;box-shadow:inset 5px -3px 0 0 var(--amber);transform:rotate(-20deg);filter:drop-shadow(0 0 8px var(--amber))}
+  nav{display:flex;gap:26px;align-items:center}
+  nav a{color:var(--mute);text-decoration:none;font-size:14px;transition:color .2s}
+  nav a:hover{color:var(--fg)}
+  nav .pill{color:var(--bg);background:var(--fg);padding:8px 16px;border-radius:999px;font-weight:600}
+  nav .pill:hover{color:var(--bg);background:var(--amber)}
+  @media(max-width:720px){nav a:not(.pill){display:none}}
+
+  /* hero */
+  .hero{min-height:min(82vh,820px);display:grid;align-content:center;padding:40px 0 80px}
+  .clock-line{font-family:var(--mono);font-size:13px;color:var(--amber);letter-spacing:.08em;text-transform:uppercase;display:flex;align-items:center;gap:10px;margin-bottom:28px}
+  .clock-line .dot{width:7px;height:7px;border-radius:50%;background:var(--amber);box-shadow:0 0 12px var(--amber);animation:pulse 2s infinite}
+  @keyframes pulse{50%{opacity:.25}}
+  .hero h1{font-family:var(--serif);font-weight:400;font-size:clamp(64px,12vw,176px);line-height:.88;letter-spacing:-.035em}
+  .hero h1 em{color:var(--amber);font-style:italic}
+  .hero p{color:var(--mute);font-size:clamp(17px,2vw,20px);max-width:520px;margin:30px 0 38px}
+  .btns{display:flex;gap:12px;flex-wrap:wrap}
+  .btn{display:inline-flex;align-items:center;gap:10px;padding:14px 24px;border-radius:999px;font-weight:600;font-size:15px;text-decoration:none;border:1px solid var(--line);transition:.2s;background:rgba(255,255,255,.02)}
+  .btn:hover{border-color:var(--mute);transform:translateY(-2px)}
+  .btn.primary{background:var(--amber);color:#1a0f05;border-color:var(--amber);box-shadow:0 10px 40px -10px var(--amber)}
+  .btn.primary:hover{background:#ffc47e}
+  .meta{display:flex;gap:34px;margin-top:64px;font-family:var(--mono);font-size:12px;color:var(--mute);text-transform:uppercase;letter-spacing:.08em;flex-wrap:wrap}
+  .meta b{display:block;color:var(--fg);font-family:var(--serif);font-size:30px;font-weight:400;text-transform:none;letter-spacing:0}
+
+  /* player */
+  .player-wrap{position:relative;margin-bottom:120px}
+  .player-wrap::before{content:"";position:absolute;inset:8% 6% -6%;background:var(--amber2);filter:blur(90px);opacity:.16;z-index:-1}
+  .player{aspect-ratio:16/9;border-radius:18px;overflow:hidden;border:1px solid var(--line);background:#000}
+  .player iframe{width:100%;height:100%;border:0}
+  .now{display:flex;justify-content:space-between;align-items:center;padding:16px 4px 0;font-family:var(--mono);font-size:12px;color:var(--mute);text-transform:uppercase;letter-spacing:.08em}
+  .eq{display:inline-flex;gap:3px;align-items:flex-end;height:12px;margin-right:8px}
+  .eq i{width:3px;background:var(--amber);animation:eq 1s infinite ease-in-out}
+  .eq i:nth-child(2){animation-delay:.2s}.eq i:nth-child(3){animation-delay:.4s}
+  @keyframes eq{0%,100%{height:3px}50%{height:12px}}
+
+  /* sections */
+  section{padding:110px 0;border-top:1px solid var(--line)}
+  .kicker{font-family:var(--mono);font-size:12px;color:var(--amber);text-transform:uppercase;letter-spacing:.1em;margin-bottom:16px}
+  h2{font-family:var(--serif);font-weight:400;font-size:clamp(40px,6vw,72px);line-height:1;letter-spacing:-.02em;margin-bottom:18px}
+  h2 em{font-style:italic;color:var(--amber)}
+  .sub{color:var(--mute);max-width:520px;margin-bottom:48px;font-size:17px}
+
+  /* timer */
+  .timer-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+  @media(max-width:860px){.timer-grid{grid-template-columns:1fr}}
+  .dial{position:relative;aspect-ratio:1;max-width:420px;width:100%;margin:0 auto}
+  .dial svg{width:100%;height:100%;transform:rotate(-90deg)}
+  .dial .track{stroke:var(--line);fill:none;stroke-width:2}
+  .dial .prog{stroke:var(--amber);fill:none;stroke-width:3;stroke-linecap:round;transition:stroke-dashoffset 1s linear;filter:drop-shadow(0 0 10px var(--amber))}
+  .dial .center{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+  .time{font-family:var(--mono);font-size:clamp(52px,8vw,84px);font-weight:500;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+  .state{font-family:var(--mono);font-size:12px;color:var(--mute);text-transform:uppercase;letter-spacing:.12em}
+  .modes{display:flex;gap:8px;margin-bottom:24px;flex-wrap:wrap}
+  .modes button,.ctl button{background:none;color:var(--mute);border:1px solid var(--line);padding:10px 18px;border-radius:999px;cursor:pointer;font:500 14px var(--sans);transition:.2s}
+  .modes button:hover,.ctl button:hover{color:var(--fg);border-color:var(--mute)}
+  .modes button.on{color:var(--bg);background:var(--fg);border-color:var(--fg)}
+  .ctl{display:flex;gap:10px}
+  .ctl button.go{background:var(--amber);color:#1a0f05;border-color:var(--amber);font-weight:600;padding:12px 34px}
+  .sessions{margin-top:28px;font-family:var(--mono);font-size:12px;color:var(--mute);letter-spacing:.06em}
+  .sessions span{color:var(--amber)}
+
+  /* ritual */
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+  @media(max-width:860px){.steps{grid-template-columns:1fr}}
+  .step{background:var(--bg);padding:38px 32px;transition:background .3s}
+  .step:hover{background:var(--bg2)}
+  .step .n{font-family:var(--mono);font-size:12px;color:var(--amber);margin-bottom:46px;display:block}
+  .step h3{font-family:var(--serif);font-weight:400;font-size:30px;margin-bottom:8px}
+  .step p{color:var(--mute);font-size:15px}
+
+  /* offers (monetization) */
+  .offers{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:16px}
+  @media(max-width:960px){.offers{grid-template-columns:1fr}}
+  .offer{position:relative;border:1px solid var(--line);border-radius:18px;padding:32px;background:linear-gradient(180deg,rgba(255,255,255,.025),transparent);display:flex;flex-direction:column;transition:.25s}
+  .offer:hover{border-color:rgba(255,180,94,.35);transform:translateY(-3px)}
+  .offer.feat{background:radial-gradient(circle at 80% 0%,rgba(255,166,77,.16),transparent 60%),var(--bg2);border-color:rgba(255,180,94,.25)}
+  .offer .tag{font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:var(--amber);margin-bottom:22px}
+  .offer h3{font-family:var(--serif);font-weight:400;font-size:34px;line-height:1.05;margin-bottom:12px}
+  .offer p{color:var(--mute);font-size:15px;margin-bottom:24px;flex:1}
+  .offer ul{list-style:none;margin-bottom:28px;font-size:14px}
+  .offer li{padding:7px 0;border-top:1px solid var(--line);color:var(--fg)}
+  .offer li::before{content:"→ ";color:var(--amber)}
+  .price{font-family:var(--mono);font-size:13px;color:var(--mute);margin-bottom:18px}
+  .price b{font-size:24px;color:var(--fg);font-weight:500}
+
+  /* newsletter */
+  .night{text-align:center;padding:130px 0}
+  .night h2{font-size:clamp(48px,8vw,104px)}
+  form{display:flex;gap:8px;max-width:460px;margin:34px auto 0;border:1px solid var(--line);border-radius:999px;padding:6px;background:rgba(255,255,255,.02)}
+  form input{flex:1;background:none;border:0;color:var(--fg);font:15px var(--sans);padding:0 18px;outline:none;min-width:0}
+  form button{background:var(--fg);color:var(--bg);border:0;border-radius:999px;padding:12px 22px;font:600 14px var(--sans);cursor:pointer}
+  form button:hover{background:var(--amber)}
+  .fine{font-size:13px;color:var(--mute);margin-top:14px}
+
+  .platforms{display:flex;justify-content:center;gap:28px;flex-wrap:wrap;margin-top:56px}
+  .platforms a{font-family:var(--mono);font-size:12px;color:var(--mute);text-decoration:none;text-transform:uppercase;letter-spacing:.1em}
+  .platforms a:hover{color:var(--amber)}
+
+  footer{padding:40px 0 60px;border-top:1px solid var(--line);display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;color:var(--mute);font-size:13px}
+  footer a{text-decoration:none}footer a:hover{color:var(--fg)}
+
+  .reveal{opacity:0;transform:translateY(24px);transition:opacity .9s ease, transform .9s ease}
+  .reveal.in{opacity:1;transform:none}
+  @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
 </style>
 </head>
 <body>
+<div class="lamp"></div>
+<div class="grain"></div>
+
 <div class="wrap">
   <header>
     <a class="logo" href="#"><span class="moon"></span>late hours.</a>
-    <nav><a href="#listen">listen</a><a href="#timer">focus timer</a><a href="https://www.youtube.com/@LateHoursFocus" target="_blank" rel="noopener">youtube</a></nav>
+    <nav>
+      <a href="#listen">listen</a>
+      <a href="#timer">focus timer</a>
+      <a href="#license">license</a>
+      <a href="#support">support</a>
+      <a class="pill" href="https://www.youtube.com/@LateHoursFocus?sub_confirmation=1" target="_blank" rel="noopener">subscribe</a>
+    </nav>
   </header>
 
   <div class="hero">
-    <h1>late hours.</h1>
-    <p>original deep house to lock in. no lyrics, no distractions, just flow. a new mix every week.</p>
+    <div class="clock-line"><span class="dot"></span><span id="greet">it's late. you're still up.</span></div>
+    <h1>the world's<br>asleep. <em>lock in.</em></h1>
+    <p>original deep house for the hours nobody else is working. steady 124 bpm, no lyrics, no distractions — a new mix every week.</p>
     <div class="btns">
-      <a class="btn primary" href="https://www.youtube.com/@LateHoursFocus?sub_confirmation=1" target="_blank" rel="noopener">subscribe on youtube</a>
-      <a class="btn" href="#listen">play the latest mix</a>
+      <a class="btn primary" href="#listen">▶ play the latest mix</a>
+      <a class="btn" href="https://www.youtube.com/@LateHoursFocus?sub_confirmation=1" target="_blank" rel="noopener">subscribe on youtube</a>
+    </div>
+    <div class="meta">
+      <div><b>124</b>bpm, always</div>
+      <div><b>0</b>vocals</div>
+      <div><b>100%</b>original music</div>
+      <div><b>weekly</b>new mixes</div>
     </div>
   </div>
 
-  <div id="listen" class="player">
-    <iframe src="https://www.youtube-nocookie.com/embed/V-MymOfAsSA" title="late hours — latest mix" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>
+  <div id="listen" class="player-wrap reveal">
+    <div class="player">
+      <iframe src="https://www.youtube-nocookie.com/embed/V-MymOfAsSA" title="late hours — latest mix" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>
+    </div>
+    <div class="now"><span><span class="eq"><i></i><i></i><i></i></span>now playing — latest mix</span><a href="https://www.youtube.com/@LateHoursFocus/videos" target="_blank" rel="noopener">all mixes →</a></div>
   </div>
-
-  <section id="timer" class="timer">
-    <h2>focus timer</h2>
-    <p class="sub">press play on the mix, then start the clock.</p>
-    <div class="modes">
-      <button data-min="25" class="on">25 focus</button>
-      <button data-min="50">50 deep</button>
-      <button data-min="5">5 break</button>
-    </div>
-    <div class="time" id="time">25:00</div>
-    <div class="ctl"><button class="go" id="go">start</button><button id="reset">reset</button></div>
-  </section>
-
-  <section>
-    <h2>how to use it</h2>
-    <p class="sub">three steps. that's the whole system.</p>
-    <div class="grid">
-      <div class="card"><h3>1. do not disturb</h3><p>phone face down, notifications off. one tab, one task.</p></div>
-      <div class="card"><h3>2. press play</h3><p>steady 124 bpm, no vocals. the music fades into the background so your mind doesn't.</p></div>
-      <div class="card"><h3>3. start the clock</h3><p>25 or 50 minutes of focus, 5 off. repeat until it's done.</p></div>
-    </div>
-  </section>
-
-  <footer>© late hours. all music is original. · <a href="https://www.youtube.com/@LateHoursFocus" target="_blank" rel="noopener">youtube</a></footer>
 </div>
+
+<div class="wrap">
+  <section id="timer" class="reveal">
+    <div class="timer-grid">
+      <div>
+        <div class="kicker">01 — focus timer</div>
+        <h2>press play.<br><em>start the clock.</em></h2>
+        <p class="sub">the mix keeps you in the zone. the clock keeps you honest. the room gets warmer while you work.</p>
+        <div class="modes">
+          <button data-min="25" class="on">25 focus</button>
+          <button data-min="50">50 deep</button>
+          <button data-min="90">90 flow</button>
+          <button data-min="5">5 break</button>
+        </div>
+        <div class="ctl"><button class="go" id="go">start</button><button id="reset">reset</button></div>
+        <div class="sessions">sessions tonight: <span id="count">0</span></div>
+      </div>
+      <div class="dial">
+        <svg viewBox="0 0 200 200"><circle class="track" cx="100" cy="100" r="94"/><circle class="prog" id="prog" cx="100" cy="100" r="94"/></svg>
+        <div class="center"><div class="time" id="time">25:00</div><div class="state" id="state">ready</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="reveal">
+    <div class="kicker">02 — the ritual</div>
+    <h2>three steps.<br><em>that's the system.</em></h2>
+    <p class="sub">no apps, no streaks, no productivity theater.</p>
+    <div class="steps">
+      <div class="step"><span class="n">/01</span><h3>do not disturb</h3><p>phone face down, notifications off. one tab, one task.</p></div>
+      <div class="step"><span class="n">/02</span><h3>press play</h3><p>steady 124 bpm, no vocals. the music fades into the background so your mind doesn't.</p></div>
+      <div class="step"><span class="n">/03</span><h3>start the clock</h3><p>25, 50 or 90 minutes on, 5 off. repeat until it's done.</p></div>
+    </div>
+  </section>
+
+  <section id="license" class="reveal">
+    <div class="kicker">03 — for creators</div>
+    <h2>use our music.<br><em>no claims, ever.</em></h2>
+    <p class="sub">every track is original and ours. license it for your streams, videos and podcasts — no copyright strikes.</p>
+    <div class="offers">
+      <div class="offer feat">
+        <div class="tag">most popular</div>
+        <h3>creator license</h3>
+        <p>the whole catalog, cleared for youtube, twitch, tiktok and podcasts. monetize your content freely.</p>
+        <ul><li>full catalog + every new release</li><li>stems & loops for edits</li><li>whitelisted channel — zero content id claims</li></ul>
+        <div class="price"><b>$9</b> / month</div>
+        <a class="btn primary" href="#" data-link="licenseMonthly" data-mail="Creator license ($9/month)">get the license</a>
+      </div>
+      <div class="offer">
+        <div class="tag">one-off</div>
+        <h3>single track</h3>
+        <p>need one song for one project? buy a perpetual license for a single track.</p>
+        <div class="price"><b>$19</b> / track</div>
+        <a class="btn" href="#" data-link="licenseTrack" data-mail="Single track license ($19)">browse tracks</a>
+      </div>
+      <div class="offer">
+        <div class="tag">brands & apps</div>
+        <h3>custom & sync</h3>
+        <p>ads, apps, cafés, coworkings. custom mixes and commercial licensing.</p>
+        <div class="price"><b>let's talk</b></div>
+        <a class="btn" href="#" data-link="" data-mail="Custom / sync licensing">get in touch</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="support" class="reveal">
+    <div class="kicker">04 — support</div>
+    <h2>keep the lights <em>low.</em></h2>
+    <p class="sub">late hours is independent. if the music got you through a deadline, here's how to keep it going.</p>
+    <div class="offers">
+      <div class="offer feat">
+        <div class="tag">membership</div>
+        <h3>night shift</h3>
+        <p>join the members. early access to mixes, extended 3-hour versions, and lossless downloads.</p>
+        <ul><li>new mixes 48h early</li><li>ad-free extended sets</li><li>lossless wav downloads</li></ul>
+        <div class="price"><b>$4</b> / month</div>
+        <a class="btn primary" href="#" data-link="membership">become a member</a>
+      </div>
+      <div class="offer">
+        <div class="tag">one coffee</div>
+        <h3>buy us a coffee</h3>
+        <p>a one-time tip. it goes straight into gear, samples and late-night coffee.</p>
+        <a class="btn" href="#" data-link="tip">tip ☕</a>
+      </div>
+      <div class="offer">
+        <div class="tag">goods</div>
+        <h3>the merch</h3>
+        <p>heavyweight tees and mugs for the 2am crew. minimal, moon-marked.</p>
+        <a class="btn" href="#" data-link="merch">shop merch</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="night reveal">
+    <div class="kicker">05 — the late list</div>
+    <h2>one email.<br><em>every sunday night.</em></h2>
+    <p class="sub" style="margin:0 auto">the new mix, one focus tip, nothing else. unsubscribe anytime.</p>
+    <form id="news" method="post" target="_blank">
+      <input type="email" name="email" required placeholder="your@email.com" aria-label="email">
+      <button>join the list</button>
+    </form>
+    <p class="fine">no spam. just music.</p>
+    <div class="platforms">
+      <a href="https://www.youtube.com/@LateHoursFocus" target="_blank" rel="noopener">youtube</a>
+      <a href="#" data-link="spotify">spotify</a>
+      <a href="#" data-link="appleMusic">apple music</a>
+      <a href="#" data-link="instagram">instagram</a>
+      <a href="#" data-link="tiktok">tiktok</a>
+    </div>
+  </section>
+
+  <footer>
+    <span>© late hours. all music is original.</span>
+    <span><a href="license.html">license terms</a> · <a href="#" data-link="" data-mail="Hello">contact</a> · <a href="https://www.youtube.com/@LateHoursFocus" target="_blank" rel="noopener">youtube</a></span>
+  </footer>
+</div>
+
 <script>
-  const el = document.getElementById('time'), go = document.getElementById('go');
-  let total = 25 * 60, left = total, t = null;
+  /* ===== CONFIG — preencha os links; vazio = botão some (ou vira email, se tiver data-mail) ===== */
+  const CONFIG = {
+    email:          "",   // email de contato/vendas
+    licenseMonthly: "",   // Ko-fi shop/membership ou Gumroad (licença mensal)
+    licenseTrack:   "",   // Ko-fi shop ou Gumroad (faixa avulsa)
+    membership:     "",   // Ko-fi membership (ou https://www.youtube.com/@LateHoursFocus/join após entrar no YPP)
+    tip:            "",   // https://ko-fi.com/SEUUSER
+    merch:          "",   // loja Fourthwall/Spring
+    newsletter:     "",   // usuário do Buttondown
+    spotify: "", appleMusic: "", instagram: "", tiktok: ""
+  };
+  document.querySelectorAll('[data-link]').forEach(a => {
+    const url = CONFIG[a.dataset.link], subj = a.dataset.mail;
+    if (url) { a.href = url; a.target = '_blank'; a.rel = 'noopener'; }
+    else if (subj && CONFIG.email) a.href = `mailto:${CONFIG.email}?subject=${encodeURIComponent('[late hours] ' + subj)}`;
+    else { const card = a.closest('.offer'); (card || a).style.display = 'none'; }
+  });
+  document.querySelectorAll('#license,#support').forEach(sec => {
+    if (![...sec.querySelectorAll('.offer')].some(o => o.style.display !== 'none')) {
+      sec.style.display = 'none'; document.querySelector(`nav a[href="#${sec.id}"]`).style.display = 'none';
+    }
+  });
+  const news = document.getElementById('news');
+  if (CONFIG.newsletter) news.action = `https://buttondown.com/api/emails/embed-subscribe/${CONFIG.newsletter}`;
+  else if (CONFIG.email) news.onsubmit = e => { e.preventDefault(); location.href = `mailto:${CONFIG.email}?subject=${encodeURIComponent('[late hours] add me to the late list')}`; };
+  else news.closest('section').querySelectorAll('form,.fine').forEach(n => n.style.display = 'none');
+
+  // greeting by local time
+  const h = new Date().getHours(), hm = new Date().toTimeString().slice(0,5);
+  document.getElementById('greet').textContent =
+    h >= 22 || h < 5 ? `it's ${hm}. you're still up.` :
+    h < 12 ? `it's ${hm}. early start.` :
+    h < 18 ? `it's ${hm}. deep work hours.` : `it's ${hm}. the night is starting.`;
+
+  // timer
+  const el = document.getElementById('time'), go = document.getElementById('go'), st = document.getElementById('state'),
+        prog = document.getElementById('prog'), C = 2 * Math.PI * 94, countEl = document.getElementById('count');
+  prog.style.strokeDasharray = C;
+  let total = 25 * 60, left = total, t = null, count = +(sessionStorage.getItem('lh-count') || 0);
+  countEl.textContent = count;
   const fmt = s => String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0');
-  const draw = () => { el.textContent = fmt(left); document.title = t ? fmt(left) + ' · late hours.' : 'late hours. — deep house to lock in'; };
-  const stop = () => { clearInterval(t); t = null; go.textContent = 'start'; draw(); };
+  const draw = () => {
+    el.textContent = fmt(left);
+    prog.style.strokeDashoffset = C * (1 - left / total);
+    document.title = t ? fmt(left) + ' · late hours.' : 'late hours. — deep house to lock in';
+  };
+  const chime = () => { try { const a = new AudioContext(), o = a.createOscillator(), g = a.createGain();
+    o.frequency.value = 660; o.connect(g); g.connect(a.destination); g.gain.setValueAtTime(.2, a.currentTime);
+    g.gain.exponentialRampToValueAtTime(.001, a.currentTime + 1.5); o.start(); o.stop(a.currentTime + 1.5); } catch(e){} };
+  const stop = (label = 'paused') => { clearInterval(t); t = null; go.textContent = 'start'; st.textContent = label; document.body.classList.remove('running'); draw(); };
   go.onclick = () => {
     if (t) return stop();
-    go.textContent = 'pause';
-    t = setInterval(() => { left--; if (left <= 0) { left = 0; stop(); new Audio('data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAESsAACJWAAACABAAZGF0YQAAAAA=').play().catch(()=>{}); } draw(); }, 1000);
+    go.textContent = 'pause'; st.textContent = 'locked in'; document.body.classList.add('running');
+    t = setInterval(() => {
+      left--;
+      if (left <= 0) { left = 0; stop('done ☾'); chime(); if (total >= 25 * 60) { count++; sessionStorage.setItem('lh-count', count); countEl.textContent = count; } }
+      draw();
+    }, 1000);
     draw();
   };
-  document.getElementById('reset').onclick = () => { stop(); left = total; draw(); };
+  document.getElementById('reset').onclick = () => { stop('ready'); left = total; draw(); };
   document.querySelectorAll('.modes button').forEach(b => b.onclick = () => {
     document.querySelectorAll('.modes button').forEach(x => x.classList.remove('on'));
-    b.classList.add('on'); stop(); total = left = b.dataset.min * 60; draw();
+    b.classList.add('on'); stop('ready'); total = left = b.dataset.min * 60; draw();
   });
+  draw();
+
+  // reveal on scroll
+  const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && (e.target.classList.add('in'), io.unobserve(e.target))), { threshold: .12 });
+  document.querySelectorAll('.reveal').forEach(n => io.observe(n));
 </script>
 </body>
 </html>
