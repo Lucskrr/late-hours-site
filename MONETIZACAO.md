@@ -7,7 +7,7 @@ Depois de criar cada conta, cole o link no objeto `CONFIG` no fim do `index.html
 |---|---|---|---|
 | 1 | Email de contato/vendas | Crie um Gmail da marca (ex.: latehoursfocus@…) | `email` |
 | 2 | Gorjetas | ko-fi.com (0% de taxa em doações) | `tip` |
-| 3 | Membership "night shift" ($4/mês) | Ko-fi → Memberships (taxa de 5% no plano grátis) | `membership` |
+| 3 | Membership "night shift" ($4/mês) — FEITO | ko-fi.com/latehoursfocus/tiers | `membership` |
 | 4 | Licença mensal ($9) e faixa avulsa ($19) | Ko-fi Shop ou Gumroad (só taxa por venda) | `licenseMonthly`, `licenseTrack` |
 | 5 | Merch | fourthwall.com ou Spring: produção sob demanda, sem estoque | `merch` |
 | 6 | Newsletter | buttondown.com (grátis até 100 inscritos) | `newsletter` (seu usuário) |
