@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>late hours. — deep house to lock in</title>
+<meta name="description" content="Original deep house mixes for studying, coding and deep work. No lyrics, no distractions, just flow. New mix every week.">
+<meta property="og:title" content="late hours. — deep house to lock in">
+<meta property="og:description" content="Original deep house mixes for studying, coding and deep work.">
+<meta property="og:image" content="og.jpg">
+<link rel="icon" href="avatar.png">
+<style>
+  :root { --bg:#0a0a0c; --fg:#ececec; --mute:#8c8c96; --line:#1f1f24; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { background:var(--bg); color:var(--fg); font:16px/1.6 -apple-system, "Inter", "Helvetica Neue", Arial, sans-serif; -webkit-font-smoothing:antialiased; }
+  a { color:inherit; }
+  .wrap { max-width:980px; margin:0 auto; padding:0 24px; }
+  header { display:flex; justify-content:space-between; align-items:center; padding:28px 0; }
+  .logo { display:flex; align-items:center; gap:10px; font-weight:700; letter-spacing:-.02em; text-decoration:none; }
+  .moon { width:22px; height:22px; border-radius:50%; box-shadow:inset 6px -3px 0 0 var(--fg); transform:rotate(-20deg); }
+  nav a { color:var(--mute); text-decoration:none; margin-left:22px; font-size:14px; }
+  nav a:hover { color:var(--fg); }
+  .hero { padding:90px 0 60px; text-align:center; }
+  .hero h1 { font-size:clamp(48px, 9vw, 104px); letter-spacing:-.05em; line-height:1; }
+  .hero p { color:var(--mute); font-size:clamp(17px, 2.2vw, 21px); margin:22px auto 36px; max-width:560px; }
+  .btns { display:flex; gap:12px; justify-content:center; flex-wrap:wrap; }
+  .btn { padding:13px 22px; border-radius:999px; font-weight:600; font-size:15px; text-decoration:none; border:1px solid var(--line); transition:.15s; }
+  .btn.primary { background:var(--fg); color:var(--bg); border-color:var(--fg); }
+  .btn:hover { transform:translateY(-1px); border-color:var(--mute); }
+  .player { aspect-ratio:16/9; width:100%; border-radius:16px; overflow:hidden; border:1px solid var(--line); background:#000; }
+  .player iframe { width:100%; height:100%; border:0; }
+  section { padding:70px 0; border-top:1px solid var(--line); }
+  h2 { font-size:28px; letter-spacing:-.03em; margin-bottom:8px; }
+  .sub { color:var(--mute); margin-bottom:30px; }
+  .timer { text-align:center; }
+  .time { font-size:clamp(64px, 14vw, 140px); font-weight:700; letter-spacing:-.05em; font-variant-numeric:tabular-nums; }
+  .modes { display:flex; gap:8px; justify-content:center; margin:10px 0 24px; }
+  .modes button, .ctl button { background:none; color:var(--mute); border:1px solid var(--line); padding:8px 16px; border-radius:999px; cursor:pointer; font:inherit; font-size:14px; }
+  .modes button.on { color:var(--fg); border-color:var(--fg); }
+  .ctl { display:flex; gap:10px; justify-content:center; }
+  .ctl button.go { background:var(--fg); color:var(--bg); border-color:var(--fg); font-weight:600; padding:10px 28px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); gap:16px; }
+  .card { border:1px solid var(--line); border-radius:14px; padding:24px; }
+  .card h3 { font-size:17px; margin-bottom:6px; }
+  .card p { color:var(--mute); font-size:15px; }
+  footer { padding:40px 0 60px; color:var(--mute); font-size:13px; text-align:center; border-top:1px solid var(--line); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="logo" href="#"><span class="moon"></span>late hours.</a>
+    <nav><a href="#listen">listen</a><a href="#timer">focus timer</a><a href="https://www.youtube.com/@LateHoursFocus" target="_blank" rel="noopener">youtube</a></nav>
+  </header>
+
+  <div class="hero">
+    <h1>late hours.</h1>
+    <p>original deep house to lock in. no lyrics, no distractions, just flow. a new mix every week.</p>
+    <div class="btns">
+      <a class="btn primary" href="https://www.youtube.com/@LateHoursFocus?sub_confirmation=1" target="_blank" rel="noopener">subscribe on youtube</a>
+      <a class="btn" href="#listen">play the latest mix</a>
+    </div>
+  </div>
+
+  <div id="listen" class="player">
+    <iframe src="https://www.youtube-nocookie.com/embed/V-MymOfAsSA" title="late hours — latest mix" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>
+  </div>
+
+  <section id="timer" class="timer">
+    <h2>focus timer</h2>
+    <p class="sub">press play on the mix, then start the clock.</p>
+    <div class="modes">
+      <button data-min="25" class="on">25 focus</button>
+      <button data-min="50">50 deep</button>
+      <button data-min="5">5 break</button>
+    </div>
+    <div class="time" id="time">25:00</div>
+    <div class="ctl"><button class="go" id="go">start</button><button id="reset">reset</button></div>
+  </section>
+
+  <section>
+    <h2>how to use it</h2>
+    <p class="sub">three steps. that's the whole system.</p>
+    <div class="grid">
+      <div class="card"><h3>1. do not disturb</h3><p>phone face down, notifications off. one tab, one task.</p></div>
+      <div class="card"><h3>2. press play</h3><p>steady 124 bpm, no vocals. the music fades into the background so your mind doesn't.</p></div>
+      <div class="card"><h3>3. start the clock</h3><p>25 or 50 minutes of focus, 5 off. repeat until it's done.</p></div>
+    </div>
+  </section>
+
+  <footer>© late hours. all music is original. · <a href="https://www.youtube.com/@LateHoursFocus" target="_blank" rel="noopener">youtube</a></footer>
+</div>
+<script>
+  const el = document.getElementById('time'), go = document.getElementById('go');
+  let total = 25 * 60, left = total, t = null;
+  const fmt = s => String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0');
+  const draw = () => { el.textContent = fmt(left); document.title = t ? fmt(left) + ' · late hours.' : 'late hours. — deep house to lock in'; };
+  const stop = () => { clearInterval(t); t = null; go.textContent = 'start'; draw(); };
+  go.onclick = () => {
+    if (t) return stop();
+    go.textContent = 'pause';
+    t = setInterval(() => { left--; if (left <= 0) { left = 0; stop(); new Audio('data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAESsAACJWAAACABAAZGF0YQAAAAA=').play().catch(()=>{}); } draw(); }, 1000);
+    draw();
+  };
+  document.getElementById('reset').onclick = () => { stop(); left = total; draw(); };
+  document.querySelectorAll('.modes button').forEach(b => b.onclick = () => {
+    document.querySelectorAll('.modes button').forEach(x => x.classList.remove('on'));
+    b.classList.add('on'); stop(); total = left = b.dataset.min * 60; draw();
+  });
+</script>
+</body>
+</html>
