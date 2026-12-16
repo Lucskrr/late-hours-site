@@ -24,6 +24,7 @@ steady 124 bpm, no lyrics, no distractions. press play, start the clock, get it 
 → https://buttondown.com/late-hours
 
 ☕ buy us a coffee → https://ko-fi.com/latehoursfocus
+👕 merch (15% off, code LOCKIN15) → https://late-hours-shop.fourthwall.com/promo/LOCKIN15
 ━━━━━━━━━━━━━━━━━━━━
 
 TRACKLIST
